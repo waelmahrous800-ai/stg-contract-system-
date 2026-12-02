@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STG | إدارة العملاء والعقود</title>
+<style>
+:root{--navy:#071b3a;--navy2:#102b52;--gold:#c99a43;--cream:#f7f3ea;--ink:#182235;--muted:#697586;--line:#e5e8ee;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(110deg,var(--navy),var(--navy2));color:#fff;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;border:2px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:21px}.brand h1{font-size:19px;margin:0}.brand small{color:#d8dfeb}
+header .meta{font-size:12px;color:#e5eaf2;text-align:left}
+.wrap{max-width:1200px;margin:22px auto;padding:0 16px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 16px;cursor:pointer;font-weight:bold;color:var(--navy)}.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 5px 20px #15243a0a}.hidden{display:none}
+h2{font-size:19px;margin:0 0 16px;color:var(--navy)}h3{font-size:15px;color:var(--navy);margin:18px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:var(--muted);font-weight:bold}.field input,.field select,.field textarea{border:1px solid #d9dee7;border-radius:8px;padding:11px;font:inherit;width:100%;background:#fff}.field textarea{min-height:75px;resize:vertical}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:9px;padding:11px 16px;cursor:pointer;font:inherit;font-weight:bold}.primary{background:var(--navy);color:#fff}.gold{background:var(--gold);color:#111}.light{background:#eef1f6;color:var(--navy)}.danger{background:#fff0f0;color:#a32020}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;font-size:13px}th{background:var(--cream);color:var(--navy)}td input,td select{width:100%;padding:8px;border:1px solid #d9dee7;border-radius:6px;font:inherit}.summary{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.stat{background:var(--cream);padding:14px 17px;border-radius:10px;min-width:145px}.stat small{display:block;color:var(--muted);margin-bottom:6px}.stat strong{font-size:19px;color:var(--navy)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:var(--cream);border-radius:12px;padding:16px}.card b{display:block;font-size:22px;color:var(--navy);margin-bottom:5px}.card span{font-size:12px;color:var(--muted)}
+.notice{background:#fff8e9;border:1px solid #f0d8a9;padding:12px;border-radius:9px;font-size:12px;color:#6d5223;margin-top:14px;line-height:1.7}
+.search{max-width:320px;margin-bottom:10px}
+footer{text-align:center;color:#7c8796;font-size:11px;padding:22px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,1fr)}.panel{padding:14px}header .meta{text-align:right}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.tab{flex:1}.wrap{padding:0 10px}.cards{grid-template-columns:1fr 1fr}th,td{font-size:11px;padding:7px 4px}}
+@media print{body{background:#fff}.no-print,header,.tabs,footer{display:none!important}.wrap{margin:0;padding:0}.panel{box-shadow:none;border:0;padding:0}.print-contract{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mark">STG</div><div><h1>STG | Smart Clean Trading Group</h1><small>شركة أريج الصفا العالمية ش.م.م</small></div></div>
+ <div class="meta">نظام إدارة العملاء والعقود<br>مسقط – سلطنة عُمان | العملة: ريال عُماني (ر.ع)</div>
+</header>
+<div class="wrap">
+ <section class="panel no-print" style="margin-bottom:14px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><b style="color:#071b3a">حالة الربط السحابي</b><div id="cloudStatus" style="font-size:12px;color:#697586;margin-top:4px">لم يتم إعداد الاتصال السحابي بعد</div></div><button class="btn light" onclick="toggleCloudSettings()">إعداد الاتصال / تسجيل الدخول</button></div>
+  <div id="cloudSettings" class="hidden" style="margin-top:15px;border-top:1px solid #e5e8ee;padding-top:14px">
+   <div class="notice">للتشغيل السحابي أنشئ مشروع Supabase، ثم أدخل Project URL وPublishable/anon key. لا تضع Service Role Key هنا مطلقاً. بعد ذلك أنشئ حساب دخول بالبريد وكلمة المرور.</div>
+   <div class="grid" style="margin-top:12px">
+    <div class="field"><label>Supabase Project URL</label><input id="sbUrl" placeholder="https://xxxx.supabase.co"></div>
+    <div class="field"><label>Supabase Publishable / anon key</label><input id="sbKey" placeholder="مفتاح النشر العام فقط"></div>
+    <div class="field"><label>البريد الإلكتروني</label><input id="sbEmail" type="email" placeholder="admin@yourcompany.com"></div>
+    <div class="field"><label>كلمة المرور</label><input id="sbPassword" type="password" placeholder="كلمة مرور حسابك"></div>
+   </div>
+   <div class="actions"><button class="btn primary" onclick="connectCloud()">حفظ الإعدادات والاتصال</button><button class="btn gold" onclick="cloudSignUp()">إنشاء حساب جديد</button><button class="btn light" onclick="cloudSignIn()">تسجيل الدخول</button><button class="btn danger" onclick="cloudSignOut()">تسجيل الخروج</button></div>
+  </div>
+ </section>
+ <nav class="tabs no-print">
+  <button class="tab active" data-tab="dash">لوحة التحكم</button><button class="tab" data-tab="customer">العملاء</button><button class="tab" data-tab="contract">إنشاء عقد / عرض سعر</button><button class="tab" data-tab="archive">أرشيف العقود</button>
+ </nav>
+ <section id="dash" class="panel">
+  <h2>لوحة التحكم</h2><div class="cards">
+   <div class="card"><b id="countCustomers">0</b><span>عدد العملاء المسجلين</span></div>
+   <div class="card"><b id="countContracts">0</b><span>العقود وعروض الأسعار</span></div>
+   <div class="card"><b id="sumContracts">0.000 ر.ع</b><span>إجمالي قيمة العقود المحفوظة</span></div>
+   <div class="card"><b id="sumBalance">0.000 ر.ع</b><span>إجمالي المبالغ المتبقية</span></div>
+  </div><div class="notice">هذه نسخة تجريبية أولية تعمل داخل المتصفح وتحفظ البيانات على نفس الجهاز فقط. المزامنة بين الموبايل والكمبيوتر، وتعدد المستخدمين والنسخ الاحتياطي تتطلب ربط قاعدة بيانات سحابية ونشر النظام على استضافة.</div>
+ </section>
+ <section id="customer" class="panel hidden">
+  <h2>تسجيل عميل جديد</h2>
+  <div class="grid">
+   <div class="field"><label>اسم العميل / الشركة</label><input id="cname" placeholder="اسم العميل أو المؤسسة"></div>
+   <div class="field"><label>رقم الهاتف</label><input id="cphone" placeholder="+968"></div>
+   <div class="field"><label>البريد الإلكتروني</label><input id="cemail" type="email"></div>
+   <div class="field"><label>موقع الشركة / المنزل</label><input id="clocation"></div>
+   <div class="field"><label>الرقم الضريبي (اختياري)</label><input id="ctax"></div>
+   <div class="field"><label>الشخص المسؤول</label><input id="ccontact"></div>
+  </div><div class="actions"><button class="btn primary" onclick="saveCustomer()">حفظ بيانات العميل</button><button class="btn light" onclick="clearCustomer()">تفريغ الحقول</button></div>
+  <h3>العملاء المسجلون</h3><input class="field search" id="customerSearch" placeholder="ابحث بالاسم أو الهاتف" oninput="renderCustomers()"><div id="customerList"></div>
+ </section>
+ <section id="contract" class="panel hidden">
+  <h2>إنشاء عقد / عرض سعر</h2>
+  <div class="grid">
+   <div class="field"><label>نوع المستند</label><select id="docType"><option>عقد خدمات</option><option>عرض سعر</option><option>فاتورة مبدئية</option></select></div>
+   <div class="field"><label>رقم المستند</label><input id="docNo" placeholder="يُنشأ تلقائياً"></div>
+   <div class="field"><label>تاريخ المستند</label><input id="docDate" type="date"></div>
+   <div class="field"><label>العميل</label><select id="contractCustomer"><option value="">اختر العميل</option></select></div>
+   <div class="field"><label>موقع تنفيذ الخدمة</label><input id="site" placeholder="العنوان / المنطقة"></div>
+   <div class="field"><label>نظام التعاقد</label><select id="frequency"><option>يومي</option><option>أسبوعي</option><option>شهري</option><option>سنوي</option><option>مرة واحدة</option></select></div>
+  </div>
+  <h3>تفاصيل الخدمات</h3>
+  <div class="no-print"><button class="btn light" onclick="addLine()">+ إضافة خدمة</button></div>
+  <div style="overflow-x:auto"><table id="lines"><thead><tr><th style="min-width:190px">الخدمة</th><th>التفاصيل</th><th>الكمية</th><th>السعر (ر.ع)</th><th>الإجمالي</th><th class="no-print">حذف</th></tr></thead><tbody></tbody></table></div>
+  <div class="grid" style="margin-top:14px">
+   <div class="field"><label>الدفعة المقدمة (ر.ع)</label><input id="advance" type="number" min="0" step=".001" value="0" oninput="calc()"></div>
+   <div class="field"><label>الخصم (ر.ع)</label><input id="discount" type="number" min="0" step=".001" value="0" oninput="calc()"></div>
+   <div class="field"><label>ملاحظات وشروط خاصة</label><textarea id="terms" placeholder="مدة التنفيذ، عدد الزيارات، شروط الدفع..."></textarea></div>
+  </div>
+  <div class="summary"><div class="stat"><small>الإجمالي</small><strong id="subtotal">0.000 ر.ع</strong></div><div class="stat"><small>الصافي بعد الخصم</small><strong id="net">0.000 ر.ع</strong></div><div class="stat"><small>المتبقي</small><strong id="remaining">0.000 ر.ع</strong></div></div>
+  <div class="actions no-print"><button class="btn primary" onclick="saveContract()">حفظ المستند</button><button class="btn gold" onclick="printContract()">طباعة / حفظ PDF</button><button class="btn light" onclick="resetContract()">مستند جديد</button></div>
+  <div id="printArea" class="print-contract" style="display:none"></div>
+ </section>
+ <section id="archive" class="panel hidden">
+  <h2>أرشيف العقود وعروض الأسعار</h2><input class="field search" id="archiveSearch" placeholder="ابحث برقم المستند أو اسم العميل" oninput="renderArchive()"><div id="archiveList"></div>
+ </section>
+</div>
+<footer>STG – Areej Al Safa International LLC | نموذج أولي لإدارة العملاء والعقود</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+let sb=null, cloudUser=null, cloudEnabled=false;
+const services=["تنظيف داخلي (مفروش / غير مفروش)","تنظيف خارجي","تنظيف داخلي","تنظيف السجاد","تنظيف الكنب","تنظيف الكنب VIP بالبخار","تنظيف الستائر","تعقيم عام","تنظيف الخزانات","حالات الطوارئ","تنظيف المخازن","تلميع / جلي الرخام","رش المبيدات (داخلي / خارجي)"];
+let customers=JSON.parse(localStorage.getItem("stg_customers")||"[]"), contracts=JSON.parse(localStorage.getItem("stg_contracts")||"[]");
+const $=id=>document.getElementById(id), money=n=>(Number(n)||0).toFixed(3)+" ر.ع";
+function persist(){localStorage.setItem("stg_customers",JSON.stringify(customers));localStorage.setItem("stg_contracts",JSON.stringify(contracts));refresh();if(sb&&cloudUser)saveCloudState()}
+function toggleCloudSettings(){$("cloudSettings").classList.toggle("hidden")}
+function cloudMsg(t){$("cloudStatus").textContent=t}
+async function connectCloud(){let url=$("sbUrl").value.trim(),key=$("sbKey").value.trim();if(!url||!key)return alert("أدخل Project URL ومفتاح النشر العام");if(!window.supabase)return alert("تعذر تحميل مكتبة الاتصال. تحقق من الإنترنت.");localStorage.setItem("stg_sb_url",url);localStorage.setItem("stg_sb_key",key);sb=window.supabase.createClient(url,key);cloudEnabled=true;cloudMsg("تم إعداد الاتصال. سجّل الدخول أو أنشئ حساباً.");alert("تم حفظ إعداد الاتصال على هذا المتصفح")}
+async function cloudSignUp(){if(!sb){await connectCloud();if(!sb)return}let email=$("sbEmail").value.trim(),password=$("sbPassword").value;if(!email||password.length<8)return alert("أدخل بريداً صحيحاً وكلمة مرور لا تقل عن 8 أحرف");let {error}=await sb.auth.signUp({email,password});if(error)return alert(error.message);cloudMsg("تم إرسال رسالة تأكيد للبريد إذا كان تأكيد البريد مفعلاً. أكمل التأكيد ثم سجّل الدخول.");alert("راجع بريدك الإلكتروني لتأكيد الحساب")}
+async function cloudSignIn(){if(!sb){let u=localStorage.getItem("stg_sb_url"),k=localStorage.getItem("stg_sb_key");if(!u||!k)return alert("أدخل بيانات مشروع Supabase أولاً");sb=window.supabase.createClient(u,k)}let {data,error}=await sb.auth.signInWithPassword({email:$("sbEmail").value.trim(),password:$("sbPassword").value});if(error)return alert(error.message);cloudUser=data.user;let {data:row,error:e}=await sb.from("stg_workspace").select("payload").eq("user_id",cloudUser.id).maybeSingle();if(e)return alert("تعذر تحميل البيانات: "+e.message);if(row&&row.payload){customers=row.payload.customers||[];contracts=row.payload.contracts||[];localStorage.setItem("stg_customers",JSON.stringify(customers));localStorage.setItem("stg_contracts",JSON.stringify(contracts));refresh()}else await saveCloudState();cloudMsg("متصل سحابياً بالحساب: "+cloudUser.email+" — بياناتك متاحة بعد تسجيل الدخول من أجهزتك الأخرى.");alert("تم تسجيل الدخول ومزامنة البيانات")}
+async function saveCloudState(){if(!sb||!cloudUser)return;let payload={customers,contracts,updated_at:new Date().toISOString()};let {error}=await sb.from("stg_workspace").upsert({user_id:cloudUser.id,payload},{onConflict:"user_id"});if(error){cloudMsg("فشل حفظ السحابة: "+error.message);console.error(error)}else cloudMsg("متصل سحابياً — آخر حفظ: "+new Date().toLocaleTimeString())}
+async function cloudSignOut(){if(sb)await sb.auth.signOut();cloudUser=null;cloudMsg("تم تسجيل الخروج. البيانات المحلية على هذا الجهاز لم تُحذف.")}
+(function loadCloudConfig(){let u=localStorage.getItem("stg_sb_url"),k=localStorage.getItem("stg_sb_key");if(u&&k){$("sbUrl").value=u;$("sbKey").value=k;sb=window.supabase?.createClient(u,k);if(sb)cloudMsg("إعداد الاتصال محفوظ. سجّل الدخول لتحميل بياناتك.")}})();
+function tab(id){document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));if(id==="contract")fillCustomerSelect();if(id==="archive")renderArchive()}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function saveCustomer(){let name=$("cname").value.trim();if(!name)return alert("يرجى إدخال اسم العميل");customers.push({id:Date.now(),name,phone:$("cphone").value,email:$("cemail").value,location:$("clocation").value,tax:$("ctax").value,contact:$("ccontact").value});persist();clearCustomer();alert("تم حفظ العميل")}
+function clearCustomer(){["cname","cphone","cemail","clocation","ctax","ccontact"].forEach(x=>$(x).value="")}
+function renderCustomers(){let q=($("customerSearch").value||"").toLowerCase();let rows=customers.filter(c=>(c.name+c.phone).toLowerCase().includes(q));$("customerList").innerHTML=rows.length?`<table><thead><tr><th>الاسم</th><th>الهاتف</th><th>الموقع</th><th>إجراء</th></tr></thead><tbody>${rows.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${esc(c.location)}</td><td><button class="btn danger" onclick="deleteCustomer(${c.id})">حذف</button></td></tr>`).join("")}</tbody></table>`:"لا يوجد عملاء بعد"}
+function deleteCustomer(id){if(confirm("حذف بيانات العميل؟")){customers=customers.filter(c=>c.id!==id);persist()}}
+function fillCustomerSelect(){$("contractCustomer").innerHTML='<option value="">اختر العميل</option>'+customers.map(c=>`<option value="${c.id}">${esc(c.name)} – ${esc(c.phone)}</option>`).join("")}
+function addLine(service=""){let tr=document.createElement("tr");tr.innerHTML=`<td><select class="svc">${services.map(s=>`<option ${s===service?"selected":""}>${s}</option>`).join("")}</select></td><td><input class="detail" placeholder="تفاصيل إضافية"></td><td><input class="qty" type="number" min="0" step="0.01" value="1" oninput="calc()"></td><td><input class="price" type="number" min="0" step=".001" value="0" oninput="calc()"></td><td class="lineTotal">0.000</td><td class="no-print"><button class="btn danger" onclick="this.closest('tr').remove();calc()">×</button></td>`;$("lines").querySelector("tbody").appendChild(tr);calc()}
+function totals(){let sub=0;document.querySelectorAll("#lines tbody tr").forEach(tr=>{let v=(+tr.querySelector(".qty").value||0)*(+tr.querySelector(".price").value||0);tr.querySelector(".lineTotal").textContent=v.toFixed(3);sub+=v});let net=Math.max(0,sub-(+$("discount").value||0)),adv=+$("advance").value||0;return{sub,net,adv,remaining:Math.max(0,net-adv),items:[...document.querySelectorAll("#lines tbody tr")].map(tr=>({service:tr.querySelector(".svc").value,detail:tr.querySelector(".detail").value,qty:+tr.querySelector(".qty").value||0,price:+tr.querySelector(".price").value||0,total:(+tr.querySelector(".qty").value||0)*(+tr.querySelector(".price").value||0)}))}}
+function calc(){let t=totals();$("subtotal").textContent=money(t.sub);$("net").textContent=money(t.net);$("remaining").textContent=money(t.remaining)}
+function contractData(){let c=customers.find(x=>x.id==$("contractCustomer").value),t=totals();return{id:Date.now(),no:$("docNo").value||"STG-"+new Date().getFullYear()+"-"+String(contracts.length+1).padStart(4,"0"),type:$("docType").value,date:$("docDate").value,customer:c||{name:""},site:$("site").value,frequency:$("frequency").value,terms:$("terms").value,discount:+$("discount").value||0,...t}}
+function saveContract(){if(!$("contractCustomer").value)return alert("اختر العميل أولاً");let d=contractData();let i=contracts.findIndex(x=>x.no===d.no);if(i>=0)contracts[i]=d;else contracts.push(d);$("docNo").value=d.no;persist();alert("تم حفظ المستند في الأرشيف")}
+function resetContract(){["docNo","site","terms"].forEach(x=>$(x).value="");$("docDate").value=new Date().toISOString().slice(0,10);$("advance").value=0;$("discount").value=0;$("lines").querySelector("tbody").innerHTML="";addLine();calc()}
+function printContract(){if(!$("contractCustomer").value)return alert("اختر العميل أولاً");let d=contractData();let rows=d.items.map(x=>`<tr><td>${esc(x.service)}</td><td>${esc(x.detail)}</td><td>${x.qty}</td><td>${money(x.price)}</td><td>${money(x.total)}</td></tr>`).join("");$("printArea").innerHTML=`<div dir="rtl" style="font-family:Tahoma,Arial;padding:22px;color:#182235"><div style="display:flex;justify-content:space-between;border-bottom:4px solid #c99a43;padding-bottom:14px"><div><h1 style="color:#071b3a;margin:0">STG</h1><b>شركة أريج الصفا العالمية ش.م.م</b><div>STG | Smart Clean Trading Group</div></div><div style="text-align:left">رقم المستند: ${esc(d.no)}<br>التاريخ: ${esc(d.date)}<br>نوع المستند: ${esc(d.type)}</div></div><h2 style="text-align:center;margin:25px">${esc(d.type)}</h2><p><b>العميل:</b> ${esc(d.customer.name)} &nbsp; <b>الهاتف:</b> ${esc(d.customer.phone||"—")}<br><b>الموقع:</b> ${esc(d.site||d.customer.location||"—")} &nbsp; <b>نظام التعاقد:</b> ${esc(d.frequency)}</p><table style="width:100%;border-collapse:collapse"><thead><tr style="background:#f7f3ea"><th>الخدمة</th><th>التفاصيل</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead><tbody>${rows}</tbody></table><div style="margin:18px 0;line-height:2"><b>الإجمالي:</b> ${money(d.sub)}<br><b>الخصم:</b> ${money(d.discount)}<br><b>الصافي:</b> ${money(d.net)}<br><b>الدفعة المقدمة:</b> ${money(d.adv)}<br><b>المتبقي:</b> ${money(d.remaining)}</div><p><b>الشروط والملاحظات:</b><br>${esc(d.terms||"—").replace(/\\n/g,"<br>")}</p><div style="display:flex;justify-content:space-between;margin-top:65px"><div>توقيع العميل: __________________</div><div>توقيع وختم الشركة: __________________</div></div><hr style="margin-top:35px;border:0;border-top:2px solid #c99a43"><small>STG – Areej Al Safa International LLC | سلطنة عُمان</small></div>`;window.print()}
+function renderArchive(){let q=($("archiveSearch").value||"").toLowerCase(),a=contracts.filter(c=>(c.no+c.customer.name).toLowerCase().includes(q));$("archiveList").innerHTML=a.length?`<table><thead><tr><th>رقم المستند</th><th>العميل</th><th>النوع</th><th>التاريخ</th><th>الصافي</th><th>المتبقي</th></tr></thead><tbody>${a.map(c=>`<tr><td>${esc(c.no)}</td><td>${esc(c.customer.name)}</td><td>${esc(c.type)}</td><td>${esc(c.date)}</td><td>${money(c.net)}</td><td>${money(c.remaining)}</td></tr>`).join("")}</tbody></table>`:"لا توجد مستندات محفوظة"}
+function refresh(){$("countCustomers").textContent=customers.length;$("countContracts").textContent=contracts.length;$("sumContracts").textContent=money(contracts.reduce((s,c)=>s+c.net,0));$("sumBalance").textContent=money(contracts.reduce((s,c)=>s+c.remaining,0));renderCustomers();renderArchive();fillCustomerSelect()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("docDate").value=new Date().toISOString().slice(0,10);$("docNo").value="STG-"+new Date().getFullYear()+"-"+String(contracts.length+1).padStart(4,"0");addLine();refresh();
+</script>
+</body></html>
